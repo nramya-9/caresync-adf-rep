@@ -48,7 +48,7 @@
 				}
 			},
 			{
-				"name": "Copy data1",
+				"name": "source to landing ingestion",
 				"type": "Copy",
 				"dependsOn": [
 					{
