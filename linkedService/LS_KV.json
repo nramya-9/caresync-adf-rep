@@ -1,0 +1,10 @@
+{
+	"name": "LS_KV",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://caresync-kv-0.vault.azure.net/"
+		}
+	}
+}
