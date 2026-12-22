@@ -1,0 +1,23 @@
+{
+	"name": "LS_POSTGRES_DB",
+	"properties": {
+		"annotations": [],
+		"type": "PostgreSqlV2",
+		"typeProperties": {
+			"server": "ep-weathered-glitter-biwozxba-pooler.c-5.ap-southeast-1.aws.neon.tech",
+			"port": 5432,
+			"database": "neondb",
+			"username": "neondb_owner",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "LS_KV",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "caresync-db-pwd"
+			},
+			"sslMode": 2,
+			"authenticationType": "Basic"
+		}
+	}
+}
