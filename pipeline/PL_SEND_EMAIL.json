@@ -116,25 +116,7 @@
 				"type": "WebActivity",
 				"dependsOn": [
 					{
-						"activity": "get status data",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					},
-					{
-						"activity": "prepare email body header",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					},
-					{
-						"activity": "prepare email subject",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					},
-					{
-						"activity": "prepare email body footer",
+						"activity": "prepare email body",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -158,6 +140,48 @@
 						"type": "Expression"
 					},
 					"body": {
+						"value": "@variables('body')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "prepare email body",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "prepare email subject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare email body header",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "get status data",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare email body footer",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body",
+					"value": {
 						"value": "{\n  \"subject\": \"@{variables('subject')}\",\n  \"email_receipients\": \"@{pipeline().globalParameters.email_receipient}\",\n  \"body_header\": \"@{variables('body_header')}\",\n  \"body_footer\": \"@{variables('body_footer')}\",\n  \"status\": \"@{activity('get status data').output.value}\"\n}",
 						"type": "Expression"
 					}
@@ -178,6 +202,9 @@
 				"type": "String"
 			},
 			"subject": {
+				"type": "String"
+			},
+			"body": {
 				"type": "String"
 			}
 		},
