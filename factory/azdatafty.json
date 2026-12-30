@@ -5,6 +5,10 @@
 			"env": {
 				"type": "string",
 				"value": "DEV"
+			},
+			"email_receipient": {
+				"type": "string",
+				"value": "nagularamya9@gmail.com"
 			}
 		}
 	},
