@@ -1,0 +1,12 @@
+{
+	"name": "azdatafty",
+	"properties": {
+		"globalParameters": {
+			"env": {
+				"type": "string",
+				"value": "DEV"
+			}
+		}
+	},
+	"location": "southindia"
+}
